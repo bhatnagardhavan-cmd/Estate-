@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Samriddhi – A Project by Urban Estate | Gwalior</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green-dark:  #1E4620;
+    --green-mid:   #2E6B31;
+    --green-light: #4A8C3F;
+    --gold:        #C8882A;
+    --gold-light:  #E4AA4A;
+    --gold-pale:   #F5E8C8;
+    --cream:       #FAFAF6;
+    --white:       #FFFFFF;
+    --text-dark:   #1A2A1B;
+    --text-mid:    #3D5C3E;
+    --text-light:  #7A9B7B;
+    --border:      #D8E8D8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+    background: rgba(30,70,32,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,136,42,0.25);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-leaf {
+    width: 36px; height: 36px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><ellipse cx="20" cy="18" rx="9" ry="14" fill="%234A8C3F" transform="rotate(-15 20 18)"/><ellipse cx="20" cy="18" rx="9" ry="14" fill="%232E6B31" transform="rotate(15 20 18)"/><ellipse cx="20" cy="15" rx="7" ry="13" fill="%234A8C3F"/><line x1="20" y1="8" x2="20" y2="28" stroke="%23FFFFFF" stroke-width="1.5" stroke-linecap="round"/></svg>') center/contain no-repeat;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold-light); letter-spacing: 0.02em; }
+  .nav-logo-sub  { font-size: 0.6rem; color: rgba(255,255,255,0.6); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    padding: 0.5rem 1.4rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { width: 24px; height: 2px; background: var(--gold-light); border-radius: 2px; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 50%, #1A3F1C 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 70px;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.3) 60px, rgba(255,255,255,0.3) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.3) 60px, rgba(255,255,255,0.3) 61px);
+  }
+  .hero-leaf-bg {
+    position: absolute; right: -5vw; bottom: -5vh;
+    width: 55vw; max-width: 700px; opacity: 0.07;
+    font-size: 60vw; line-height: 1; color: var(--gold); pointer-events: none;
+    user-select: none;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem 5vw;
+    max-width: 860px;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(200,136,42,0.4);
+  }
+  .hero-hindi {
+    font-family: 'Noto Sans Devanagari', 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: rgba(255,255,255,0.9);
+    font-weight: 400; font-style: italic;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px; margin: 0 auto 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--white);
+    padding: 0.85rem 2.2rem; font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.5); color: var(--white);
+    padding: 0.85rem 2.2rem; font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); background: rgba(200,136,42,0.1); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: clamp(1.5rem, 4vw, 4rem);
+    margin-top: 3.5rem; padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold-light); line-height: 1; }
+  .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 0.3rem; }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: rgba(255,255,255,0.4); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-hint::after { content: '↓'; font-size: 1.2rem; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--green-dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-title.light { color: var(--white); }
+  .section-sub {
+    font-size: 1rem; color: var(--text-mid); line-height: 1.8; max-width: 560px;
+  }
+  .section-sub.light { color: rgba(255,255,255,0.7); }
+  .divider {
+    width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin: 1rem 0 2rem;
+  }
+  .divider.center { margin-left: auto; margin-right: auto; }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--green-dark), var(--green-light));
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .about-img-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 21px);
+  }
+  .about-center-icon {
+    font-size: 6rem; opacity: 0.25; position: relative; z-index: 1;
+  }
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold); color: var(--white);
+    width: 120px; height: 120px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; box-shadow: 0 8px 30px rgba(200,136,42,0.4);
+  }
+  .about-badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1; }
+  .about-badge-label { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2rem; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem; border: 1px solid var(--border); border-radius: 4px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .about-feature:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(200,136,42,0.1); }
+  .feat-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .feat-title { font-size: 0.85rem; font-weight: 600; color: var(--green-dark); }
+  .feat-desc  { font-size: 0.75rem; color: var(--text-mid); line-height: 1.5; margin-top: 0.2rem; }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--cream); }
+  .projects-header { text-align: center; margin-bottom: 3.5rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+  .project-card {
+    background: var(--white); border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(30,70,32,0.12); }
+  .project-card-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .project-card-img.green { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); }
+  .project-card-img.gold  { background: linear-gradient(135deg, #7A5010, var(--gold)); }
+  .project-card-img.mixed { background: linear-gradient(135deg, var(--green-dark), #7A5010); }
+  .project-tag {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--gold); color: var(--white);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 2px;
+  }
+  .project-body { padding: 1.5rem; }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--green-dark); }
+  .project-loc  { font-size: 0.8rem; color: var(--text-light); margin-top: 0.3rem; }
+  .project-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; margin: 0.75rem 0; }
+  .project-specs { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+  .spec-pill {
+    background: var(--gold-pale); color: var(--green-dark);
+    font-size: 0.72rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 20px;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.2rem; color: var(--gold); font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.05em; text-transform: uppercase;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+
+  /* ─── AMENITIES ─── */
+  #amenities {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #163018 100%);
+  }
+  .amenities-header { text-align: center; margin-bottom: 3.5rem; }
+  .amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
+  .amenity-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 1.5rem 1rem;
+    text-align: center;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .amenity-card:hover {
+    background: rgba(200,136,42,0.15);
+    border-color: rgba(200,136,42,0.4);
+    transform: translateY(-4px);
+  }
+  .amenity-icon { font-size: 2.2rem; display: block; margin-bottom: 0.75rem; }
+  .amenity-name { font-size: 0.82rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* ─── LOCATION ─── */
+  #location { background: var(--white); }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .location-map-placeholder {
+    background: linear-gradient(135deg, #e8f0e8, #d0e4d0);
+    border-radius: 6px; aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; color: var(--green-mid); border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .location-map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.03), rgba(0,0,0,0.03) 40px, transparent 40px, transparent 41px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.03), rgba(0,0,0,0.03) 40px, transparent 40px, transparent 41px);
+  }
+  .location-map-label {
+    position: absolute; bottom: 1rem; left: 1rem;
+    background: var(--green-dark); color: var(--white);
+    font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 3px;
+  }
+  .location-points { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .loc-point {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--cream); border-radius: 4px;
+    border-left: 3px solid var(--gold);
+  }
+  .loc-point-icon { font-size: 1.3rem; }
+  .loc-point-place { font-size: 0.88rem; font-weight: 600; color: var(--green-dark); }
+  .loc-point-dist  { font-size: 0.75rem; color: var(--text-light); }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.2rem; background: var(--white); border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .why-item:hover { box-shadow: 0 6px 24px rgba(30,70,32,0.08); }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold-pale);
+    font-weight: 900; line-height: 1; flex-shrink: 0; width: 2rem;
+    color: var(--gold-light);
+  }
+  .why-title { font-size: 1rem; font-weight: 600; color: var(--green-dark); }
+  .why-desc  { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; margin-top: 0.3rem; }
+
+  .why-visual {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 6px; aspect-ratio: 4/5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem; padding: 2rem; position: relative; overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute; bottom: -30%; right: -20%;
+    width: 70%; aspect-ratio: 1/1; border-radius: 50%;
+    background: rgba(200,136,42,0.1);
+  }
+  .why-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white);
+    font-style: italic; text-align: center; line-height: 1.6; position: relative; z-index: 1;
+  }
+  .why-quote-attr {
+    font-size: 0.75rem; color: var(--gold-light); letter-spacing: 0.15em;
+    text-transform: uppercase; position: relative; z-index: 1;
+  }
+  .why-visual-big-text {
+    font-size: 6rem; opacity: 0.07; position: absolute; top: 1rem; left: 1rem;
+    font-family: 'Noto Sans Devanagari', serif; line-height: 1; color: var(--gold);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: var(--white); }
+  .testi-header { text-align: center; margin-bottom: 3rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .testi-card {
+    background: var(--cream); border-radius: 6px; padding: 1.8rem;
+    border: 1px solid var(--border); position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .testi-card:hover { box-shadow: 0 8px 30px rgba(30,70,32,0.1); }
+  .testi-quote-icon {
+    font-size: 3rem; color: var(--gold-pale); line-height: 1;
+    font-family: Georgia, serif; position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .testi-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; font-style: italic; }
+  .testi-stars { color: var(--gold); font-size: 0.9rem; margin-top: 1rem; }
+  .testi-name { font-weight: 600; color: var(--green-dark); margin-top: 0.75rem; font-size: 0.9rem; }
+  .testi-role { font-size: 0.75rem; color: var(--text-light); }
+
+  /* ─── GALLERY ─── */
+  #gallery { background: var(--cream); }
+  .gallery-header { text-align: center; margin-bottom: 2.5rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 200px);
+    gap: 0.75rem;
+  }
+  .gallery-item {
+    border-radius: 4px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative;
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.02); z-index: 2; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; background: linear-gradient(135deg, #1A4020, #2E6B31); font-size: 5rem; }
+  .gallery-item:nth-child(2) { background: linear-gradient(135deg, #7A5010, #C8882A); }
+  .gallery-item:nth-child(3) { background: linear-gradient(135deg, #2E6B31, #4A8C3F); }
+  .gallery-item:nth-child(4) { background: linear-gradient(135deg, #4A3000, #8A5F18); }
+  .gallery-item:nth-child(5) { background: linear-gradient(135deg, #163018, #2E6B31); }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: var(--white); font-size: 0.75rem; font-weight: 500;
+    padding: 1.5rem 1rem 0.75rem; opacity: 0; transition: opacity 0.2s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: linear-gradient(135deg, var(--green-dark), #163018);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .contact-form-wrap { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 2.5rem; }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white); font-size: 0.9rem; border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold-light); }
+  .form-group select option { background: var(--green-dark); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    width: 100%; padding: 0.9rem; background: var(--gold);
+    color: var(--white); font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: none; border-radius: 3px; cursor: pointer;
+    transition: background 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  .contact-info { padding: 1rem 0; }
+  .contact-info-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); margin-bottom: 1rem; }
+  .contact-info-desc { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: rgba(255,255,255,0.05); border-radius: 4px;
+    border-left: 3px solid var(--gold);
+  }
+  .contact-item-icon { font-size: 1.4rem; }
+  .contact-item-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+  .contact-item-val { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+
+  .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+  .social-link {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .social-link:hover { background: rgba(200,136,42,0.3); border-color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0F250F; color: rgba(255,255,255,0.5);
+    text-align: center; padding: 2rem 5vw;
+    font-size: 0.8rem; letter-spacing: 0.05em;
+    border-top: 1px solid rgba(200,136,42,0.15);
+  }
+  footer .footer-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold-light); display: block; margin-bottom: 0.5rem;
+  }
+  footer .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap; }
+  footer .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.75rem; transition: color 0.2s; }
+  footer .footer-links a:hover { color: var(--gold-light); }
+
+  /* ─── FLOATING CTA ─── */
+  .float-cta {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 50;
+    background: var(--gold); color: var(--white);
+    padding: 0.8rem 1.4rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    text-decoration: none; box-shadow: 0 8px 30px rgba(200,136,42,0.5);
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(200,136,42,0.6); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    #about, #why, #contact, #location .location-grid {
+      grid-template-columns: 1fr !important;
+      gap: 3rem !important;
+    }
+    .about-badge { right: 0; bottom: -1rem; width: 90px; height: 90px; }
+    .about-badge-num { font-size: 1.5rem; }
+    #why .why-visual { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+    .about-features { grid-template-columns: 1fr; }
+    nav .nav-links, nav .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 1.2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .float-cta { bottom: 1rem; right: 1rem; padding: 0.7rem 1rem; font-size: 0.72rem; }
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── FORM SUCCESS ─── */
+  .form-success {
+    display: none; text-align: center; padding: 2rem;
+    color: var(--gold-light); font-size: 1.1rem;
+  }
+  .form-success .tick { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-leaf"></div>
+    <div>
+      <div class="nav-logo-text">समृद्धि</div>
+      <div class="nav-logo-sub">By Urban Estate</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enquire Now</a>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-leaf-bg">🌿</div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">A Project by Urban Estate · Gwalior</span>
+    <div class="hero-hindi">समृद्धि</div>
+    <div class="hero-title">Where Prosperity Finds Its Home</div>
+    <p class="hero-desc">
+      Premium residential plots and townships in Gwalior — designed for families who believe in space, nature, and lasting value.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">Explore Projects</a>
+      <a href="#contact"  class="btn-outline">Book a Site Visit</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Plots Delivered</div></div>
+      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years of Trust</div></div>
+      <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Prime Locations</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">RERA Approved</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="about-visual">
+    <div class="about-img-placeholder">
+      <span class="about-center-icon">🌿</span>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">10+</div>
+      <div class="about-badge-label">Years of<br/>Excellence</div>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Building Gwalior's<br/>Most Trusted Community</h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Samriddhi by Urban Estate is Gwalior's leading residential development brand. We craft thoughtfully planned townships where families can invest with confidence, build with pride, and live with joy — surrounded by greenery, modern infrastructure, and a community that grows together.
+    </p>
+    <div class="about-features">
+      <div class="about-feature"><span class="feat-icon">🏛️</span><div><div class="feat-title">RERA Registered</div><div class="feat-desc">All projects fully compliant and legally approved</div></div></div>
+      <div class="about-feature"><span class="feat-icon">🌳</span><div><div class="feat-title">Green Living</div><div class="feat-desc">Landscaped parks, tree-lined avenues in every township</div></div></div>
+      <div class="about-feature"><span class="feat-icon">🔑</span><div><div class="feat-title">Clear Titles</div><div class="feat-desc">Transparent documentation, zero legal hassle</div></div></div>
+      <div class="about-feature"><span class="feat-icon">📈</span><div><div class="feat-title">High ROI</div><div class="feat-desc">Strategic locations with excellent appreciation potential</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header reveal">
+    <div class="section-label">Our Projects</div>
+    <h2 class="section-title" style="margin:0 auto">Where Would You Like to Live?</h2>
+    <div class="divider center"></div>
+    <p class="section-sub" style="margin:0 auto;text-align:center">Carefully selected locations across Gwalior and nearby areas offering the best of connectivity, infrastructure, and nature.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-card-img green"><span>🏡</span><span class="project-tag">New Launch</span></div>
+      <div class="project-body">
+        <div class="project-name">Samriddhi Greens</div>
+        <div class="project-loc">📍 Shanichara Road, Gwalior</div>
+        <div class="project-desc">A gated township with lush greenery, wide roads, and all modern infrastructure. Ideal for families seeking a peaceful yet well-connected home.</div>
+        <div class="project-specs">
+          <span class="spec-pill">Plots from 1000 sq.ft</span>
+          <span class="spec-pill">Form-4 Approved</span>
+          <span class="spec-pill">Gated Colony</span>
+        </div>
+        <a href="#contact" class="project-link">Enquire Now →</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-img gold"><span>🏘️</span><span class="project-tag">Under Construction</span></div>
+      <div class="project-body">
+        <div class="project-name">Samriddhi Valley</div>
+        <div class="project-loc">📍 Near Airport Road, Gwalior</div>
+        <div class="project-desc">Strategically located near the Gwalior Airport, this township offers premium residential plots with unmatched connectivity to the city center.</div>
+        <div class="project-specs">
+          <span class="spec-pill">800–2000 sq.ft</span>
+          <span class="spec-pill">Airport Proximity</span>
+          <span class="spec-pill">24×7 Security</span>
+        </div>
+        <a href="#contact" class="project-link">Enquire Now →</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-img mixed"><span>🌄</span><span class="project-tag">Ready to Book</span></div>
+      <div class="project-body">
+        <div class="project-name">Samriddhi Township</div>
+        <div class="project-loc">📍 Bhind Road, Gwalior</div>
+        <div class="project-desc">Our flagship township project offering residential plots in a fully developed colony with CC roads, drainage, electricity, and water connections in place.</div>
+        <div class="project-specs">
+          <span class="spec-pill">1000–3000 sq.ft</span>
+          <span class="spec-pill">All Utilities</span>
+          <span class="spec-pill">EMI Options</span>
+        </div>
+        <a href="#contact" class="project-link">Enquire Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities">
+  <div class="amenities-header reveal">
+    <div class="section-label" style="color:var(--gold-light)">What's Included</div>
+    <h2 class="section-title light">World-Class Amenities,<br/>Thoughtfully Designed</h2>
+    <div class="divider center"></div>
+    <p class="section-sub light" style="margin:0 auto;text-align:center">Every Samriddhi township is built with the amenities that make daily life comfortable, safe, and enjoyable.</p>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity-card reveal"><span class="amenity-icon">🛡️</span><div class="amenity-name">24×7 Security</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🌳</span><div class="amenity-name">Landscaped Parks</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🚗</span><div class="amenity-name">Wide CC Roads</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">💧</span><div class="amenity-name">Water Supply</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">⚡</span><div class="amenity-name">Underground Electricity</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🏛️</span><div class="amenity-name">Community Hall</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🕌</span><div class="amenity-name">Temple / Mandir</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🏋️</span><div class="amenity-name">Gym & Sports</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🧒</span><div class="amenity-name">Children's Play Area</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🚧</span><div class="amenity-name">Boundary Wall</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🅿️</span><div class="amenity-name">Dedicated Parking</div></div>
+    <div class="amenity-card reveal"><span class="amenity-icon">🌿</span><div class="amenity-name">Green Belt Zone</div></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" style="background:var(--white)">
+  <div class="section-label reveal">Location</div>
+  <h2 class="section-title reveal">In the Heart of Gwalior</h2>
+  <div class="divider reveal"></div>
+  <div class="location-grid">
+    <div>
+      <div class="location-map-placeholder reveal">
+        🗺️
+        <span class="location-map-label">Gwalior, Madhya Pradesh</span>
+      </div>
+    </div>
+    <div>
+      <p class="section-sub reveal">Our projects are strategically located across Gwalior's fastest-growing corridors — ensuring you're always close to what matters most.</p>
+      <div class="location-points">
+        <div class="loc-point reveal"><span class="loc-point-icon">✈️</span><div><div class="loc-point-place">Gwalior Airport</div><div class="loc-point-dist">5–10 mins drive</div></div></div>
+        <div class="loc-point reveal"><span class="loc-point-icon">🚉</span><div><div class="loc-point-place">Gwalior Railway Station</div><div class="loc-point-dist">15–20 mins drive</div></div></div>
+        <div class="loc-point reveal"><span class="loc-point-icon">🏫</span><div><div class="loc-point-place">Top Schools & Colleges</div><div class="loc-point-dist">2–5 mins drive</div></div></div>
+        <div class="loc-point reveal"><span class="loc-point-icon">🏥</span><div><div class="loc-point-place">Major Hospitals</div><div class="loc-point-dist">10 mins drive</div></div></div>
+        <div class="loc-point reveal"><span class="loc-point-icon">🛒</span><div><div class="loc-point-place">Shopping & Markets</div><div class="loc-point-dist">5 mins drive</div></div></div>
+        <div class="loc-point reveal"><span class="loc-point-icon">🛣️</span><div><div class="loc-point-place">NH-44 Highway</div><div class="loc-point-dist">2–3 mins</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div>
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">The Samriddhi<br/>Difference</h2>
+    <div class="divider"></div>
+    <div class="why-list">
+      <div class="why-item reveal"><div class="why-num">01</div><div><div class="why-title">Trusted Builder Since Over a Decade</div><div class="why-desc">Urban Estate has delivered hundreds of plots to satisfied families across Gwalior with zero legal disputes.</div></div></div>
+      <div class="why-item reveal"><div class="why-num">02</div><div><div class="why-title">100% Transparent Transactions</div><div class="why-desc">All documents — from land title to sale deed — are clear, registered, and handed over before any payment.</div></div></div>
+      <div class="why-item reveal"><div class="why-num">03</div><div><div class="why-title">Flexible Payment Plans</div><div class="why-desc">Book a plot with a small down payment and pay the rest in easy monthly installments that fit your budget.</div></div></div>
+      <div class="why-item reveal"><div class="why-num">04</div><div><div class="why-title">Post-Purchase Support</div><div class="why-desc">We're with you even after handover — from construction guidance to resale assistance whenever you need us.</div></div></div>
+    </div>
+  </div>
+  <div class="why-visual">
+    <div class="why-visual-big-text">समृ</div>
+    <div class="why-quote">"A home is not just a structure — it is the foundation of every family's dream, prosperity, and future."</div>
+    <div class="why-quote-attr">— Urban Estate, Gwalior</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--white)">
+  <div class="testi-header reveal">
+    <div class="section-label">Happy Families</div>
+    <h2 class="section-title">What Our Buyers Say</h2>
+    <div class="divider center"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote-icon">"</div>
+      <div class="testi-text">Samriddhi gave us exactly what we were looking for — a spacious plot in a gated colony, just minutes from our workplace. The documentation process was incredibly smooth.</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-name">Rakesh Sharma</div>
+      <div class="testi-role">Plot Owner, Samriddhi Greens</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote-icon">"</div>
+      <div class="testi-text">We were worried about investing in property, but Urban Estate's team was transparent from day one. Got the registry done in one week. Absolutely trustworthy!</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-name">Priya Jain</div>
+      <div class="testi-role">Plot Owner, Samriddhi Valley</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-quote-icon">"</div>
+      <div class="testi-text">The greenery and wide roads in the township are exactly as promised. My family loves the environment. Best investment I've made in Gwalior.</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-name">Anil Tiwari</div>
+      <div class="testi-role">Plot Owner, Samriddhi Township</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:var(--cream)">
+  <div class="gallery-header reveal">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">A Glimpse of Samriddhi Life</h2>
+    <div class="divider center"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><span>🏡</span><div class="gallery-caption">Township Overview</div></div>
+    <div class="gallery-item"><span>🌳</span><div class="gallery-caption">Green Zones</div></div>
+    <div class="gallery-item"><span>🛣️</span><div class="gallery-caption">Wide CC Roads</div></div>
+    <div class="gallery-item"><span>🌄</span><div class="gallery-caption">Scenic Views</div></div>
+    <div class="gallery-item"><span>🏛️</span><div class="gallery-caption">Community Spaces</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <div class="section-label" style="color:var(--gold-light)">Get in Touch</div>
+    <div class="contact-info-title">Let's Find Your<br/>Perfect Plot</div>
+    <p class="contact-info-desc">Our team is ready to help you choose the right plot, understand payment plans, and walk you through every step of the process. Reach out — we're just a call away.</p>
+    <div class="contact-details">
+      <div class="contact-item"><span class="contact-item-icon">📞</span><div><div class="contact-item-label">Phone</div><div class="contact-item-val">+91 98765 43210</div></div></div>
+      <div class="contact-item"><span class="contact-item-icon">📧</span><div><div class="contact-item-label">Email</div><div class="contact-item-val">info@samriddhiurbanestate.com</div></div></div>
+      <div class="contact-item"><span class="contact-item-icon">📍</span><div><div class="contact-item-label">Office Address</div><div class="contact-item-val">Urban Estate Office, Gwalior, Madhya Pradesh</div></div></div>
+      <div class="contact-item"><span class="contact-item-icon">🕐</span><div><div class="contact-item-label">Office Hours</div><div class="contact-item-val">Mon – Sat: 10:00 AM – 7:00 PM</div></div></div>
+    </div>
+    <div class="social-links">
+      <a href="https://www.instagram.com/samriddhi_by_urban_estate" target="_blank" class="social-link" title="Instagram">📸</a>
+      <a href="#" class="social-link" title="Facebook">👤</a>
+      <a href="#" class="social-link" title="WhatsApp">💬</a>
+      <a href="#" class="social-link" title="YouTube">▶️</a>
+    </div>
+  </div>
+  <div class="contact-form-wrap reveal">
+    <div class="form-title">Book a Free Site Visit</div>
+    <div id="contactForm">
+      <div class="form-group">
+        <label>Your Full Name</label>
+        <input type="text" placeholder="Ramesh Kumar" id="fname"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210" id="fphone"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com" id="femail"/>
+      </div>
+      <div class="form-group">
+        <label>Project of Interest</label>
+        <select id="fproject">
+          <option value="">Select a project…</option>
+          <option>Samriddhi Greens – Shanichara Road</option>
+          <option>Samriddhi Valley – Airport Road</option>
+          <option>Samriddhi Township – Bhind Road</option>
+          <option>Not sure – help me choose</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Budget Range</label>
+        <select id="fbudget">
+          <option value="">Select range…</option>
+          <option>Under ₹10 Lakhs</option>
+          <option>₹10 – 25 Lakhs</option>
+          <option>₹25 – 50 Lakhs</option>
+          <option>Above ₹50 Lakhs</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Any specific requirements or questions?" id="fmsg"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Request a Call Back</button>
+    </div>
+    <div class="form-success" id="formSuccess">
+      <span class="tick">✅</span>
+      Thank you! Our team will call you back within 24 hours.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo-text">समृद्धि · Samriddhi</span>
+  <span>A Project by Urban Estate, Gwalior, Madhya Pradesh</span>
+  <nav class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div style="margin-top:1rem;font-size:0.72rem;opacity:0.4">
+    © 2025 Samriddhi by Urban Estate. All rights reserved. | RERA Approved
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="tel:+919876543210" class="float-cta">📞 Call Us Now</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+
+  // Mobile nav
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const cta   = document.querySelector('.nav-cta');
+    if (links.style.display === 'flex') {
+      links.style.display = ''; cta.style.display = '';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(30,70,32,0.98);padding:1.5rem 5vw;gap:1.2rem;';
+      cta.style.cssText = 'display:block;margin:0.5rem 5vw 1.5rem;text-align:center;position:absolute;top:calc(70px + 200px);left:0;right:0;padding:0.75rem 2rem;';
+    }
+  }
+
+  // Nav scroll color
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 80 ? 'rgba(15,37,15,0.99)' : 'rgba(30,70,32,0.97)';
+  });
+
+  // Form submit
+  function submitForm() {
+    const name  = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('Please enter your name and phone number.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+</script>
+</body>
+</html>
